@@ -6,7 +6,7 @@ source: "SYSA1011-Practice-Scenarios V2.pptx"
 tags: [SYSA1011, scenarios, simulation, ethics]
 ---
 # Workplace Scenario Practice
-Back to [[SYSA1011]] · Prev: [[Communication and Active Listening]] · Next: [[Workplace Respect and Professional Awareness]]
+Back to [[SYSA1011]] · Prev: [[Feedback, Conflict and Difficult Conversations]] · Next: [[Workplace Respect and Professional Awareness]]
 
 > [!NOTE]
 > Practice for [[Assessment 2 - Professional Workplace Simulation Lab]]. Discuss in groups; in the assessment every response is written **individually**, in **point form**.

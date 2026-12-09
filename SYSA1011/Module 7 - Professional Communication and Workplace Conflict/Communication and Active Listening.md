@@ -6,7 +6,7 @@ source: "Communication and Active Listening Workshop.pptx"
 tags: [SYSA1011, communication, active-listening, sir]
 ---
 # Communication and Active Listening
-Back to [[SYSA1011]] · Prev: [[Organizational IT Resources and Acceptable Use]] · Next: [[Workplace Scenario Practice]]
+Back to [[SYSA1011]] · Prev: [[Organizational IT Resources and Acceptable Use]] · Next: [[Feedback, Conflict and Difficult Conversations]]
 
 * Flow: **Listen → Clarify → Communicate**
 

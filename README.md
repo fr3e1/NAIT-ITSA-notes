@@ -23,10 +23,10 @@ Then in Obsidian choose **Open folder as vault** and select `NAIT-ITSA-notes`. S
 
 | Course | Title | Contents |
 | --- | --- | --- |
-| 🔵 [NETW1111](NETW1111/NETW1111.md) | Introduction to Networking Protocols | OSI, IP addressing, subnetting, routing, firewalls, HTTP/FTP/DNS/DHCP/SMB, SSH, TLS, wireless |
-| 🟠 [SYSA1000](SYSA1000/SYSA1000.md) | Computer Fundamentals | Hardware, firmware, virtualization, Windows deployment/config/troubleshooting, Ubuntu |
-| 🟣 [SYSA1010](SYSA1010/SYSA1010.md) | Introduction to Server Operating Systems | Windows Server, DHCP/DNS roles, shares, Active Directory, GPOs, event logs, documentation |
-| 🟢 [SYSA1011](SYSA1011/SYSA1011.md) | Professionalism in the IT Workplace | Org structure, hiring, resumes, ethics, privacy, communication, career strategy |
+| 🔵 [NETW1111](NETW1111/NETW1111.md) | Introduction to Networking Protocols | OSI, IP addressing, subnetting, routing, firewalls, HTTP/FTP/DNS/DHCP/SMB, SSH, TLS, wireless, troubleshooting lab |
+| 🟠 [SYSA1000](SYSA1000/SYSA1000.md) | Computer Fundamentals | Hardware, firmware, virtualization, Windows and Ubuntu deployment/config/troubleshooting, Linux permissions, netplan |
+| 🟣 [SYSA1010](SYSA1010/SYSA1010.md) | Introduction to Server Operating Systems | Windows Server, DHCP/DNS roles, shares, Active Directory, GPOs, event logs, documentation, server lifecycle, RAID, role migration, BCDR, backups |
+| 🟢 [SYSA1011](SYSA1011/SYSA1011.md) | Professionalism in the IT Workplace | Org structure, hiring, resumes, ethics, privacy, communication, conflict, remote work, career strategy, interviews |
 | 🔴 [PMIT1027](PMIT1027/PMIT1027.md) | IT Project Essentials | Project lifecycle, charters, scope, WBS, Gantt/critical path, RACI, risk, procurement |
 
 Also: [Initial setup](NETW1111/Initial%20setup.md) (VMware install and vmnet configuration) and [Extra Information](Extra%20Information/).

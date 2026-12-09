@@ -6,7 +6,7 @@ source: "Workplace Respect and Professional Awareness.pptx"
 tags: [SYSA1011, respect, cultural-competency, documentation]
 ---
 # Workplace Respect and Professional Awareness
-Back to [[SYSA1011]] · Prev: [[Workplace Scenario Practice]] · Next: [[Career Strategy and Job Posting Analysis]]
+Back to [[SYSA1011]] · Prev: [[Workplace Scenario Practice]] · Next: [[Remote Work, Accountability and Documentation]]
 
 * Working effectively with different people **is** IT professionalism - practical behaviour, not perfection
 

@@ -92,5 +92,42 @@ ping -c 4 dns.google  # 4 echo requests (Linux ping runs forever without -c)
 ## Snapshot
 * Take a snapshot of the **updated** install and verify it restores (see [[Virtual Machine Operations#Snapshots]])
 
-## Exercise
-* *Secure Boot and Disk Encryption on Ubuntu Desktop*
+## Exercise - Secure Boot and Disk Encryption on Ubuntu Desktop (not marked, ~90 min)
+> [!CAUTION]
+> Use a **separate scratch VM**, never your assignment machine (it must stay unencrypted for Modules 7-8). **Write both passwords down** - a forgotten VMware encryption password makes the VM unopenable, no reset.
+
+### Terms
+| Term | Meaning |
+| --- | --- |
+| **Secure Boot** | Firmware checks the boot loader is signed by a trusted key. Ubuntu's **shim** is signed with a Microsoft key nearly every firmware trusts → works with no extra effort |
+| **TPM / PCRs** | Chip that keeps secrets and records a fingerprint of each boot stage into **PCRs**. **PCR 7** = Secure Boot configuration (on/off, keys, revocation lists) |
+| **Hardware-backed encryption** | Ubuntu's TPM-backed FDE - disk key **sealed** to the PCRs, unlocks itself at boot; boot config changes → recovery key needed |
+| **Encrypt with a passphrase** | Classic **LUKS** - type a passphrase every boot, no TPM involved |
+| **Virtual TPM** | Software, its secrets are files on your laptop → VMware requires the VM to be **encrypted** before adding one |
+
+### Steps
+1. **Build** `Scratch - Secure Boot` like the A6 VM (UEFI). **Options → Access Control → Encrypt** (only the files needed for a TPM), then **Hardware → Add → Trusted Platform Module**
+2. **Observe:** Firmware type greyed out (can't change with a TPM) and **Enable secure boot greyed out** - that's a **Workstation policy for the Ubuntu 64-bit guest profile**, not a firmware or Ubuntu limit (a Windows 11 profile shows the box)
+3. **Force Secure Boot on:** VM off → *Open VM directory* → edit the `.vmx` in Notepad, keep `guestOS = "ubuntu-64"` (a Windows profile = black screen), add:
+```
+uefi.secureBoot.enabled = "TRUE"
+```
+4. **Install** with **Use hardware-backed encryption** → VM warning (less secure - the vTPM is just files) → installer refuses:
+```
+PCR_UNUSABLE
+error with secure boot policy (PCR7) measurements: generating secure boot
+profiles for systems with timestamp revocation (dbt) support is currently not supported
+```
+   * To seal to PCR 7 the installer must **predict** PCR 7 on every future boot; VMware's firmware has a **dbt** (revoked timestamps) database and Ubuntu's installer can't predict PCR 7 with one yet → it refuses rather than seal to a value it can't promise. Same error on physical laptops with dbt - an **Ubuntu installer limitation**, not VMware's
+5. **Back → Encrypt with a passphrase**, hostname `scratch-secureboot`, install. Passphrase prompt at every boot = the trade-off hardware-backed FDE removes
+```bash
+mokutil --sb-state                                  # SecureBoot enabled
+lsblk -f /dev/sda                                   # crypto_LUKS partition, ext4 / inside it
+test -d /sys/firmware/efi && echo UEFI || echo BIOS # UEFI
+```
+6. **Test:** shut down, open Settings, change nothing, **OK**, boot, `mokutil --sb-state` again - did Workstation drop the `.vmx` line?
+
+> [!IMPORTANT]
+> Don't write "Linux doesn't support Secure Boot" (it does) or "the TPM is broken" (it isn't). Finding 1 is about **prediction** (PCR 7 couldn't be predicted). Finding 2 is about **trust**: a virtual TPM is only as strong as the password on the files holding it.
+
+* Clean up: delete the scratch VM; check the assignment VM still boots without a passphrase and its firmware type is still changeable (no TPM)

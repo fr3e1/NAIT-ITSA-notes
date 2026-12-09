@@ -6,7 +6,7 @@ source: "Career Strategy and Job Posting.pptx, Portfolio Workshop and Career Rea
 tags: [SYSA1011, career, job-posting, portfolio]
 ---
 # Career Strategy and Job Posting Analysis
-Back to [[SYSA1011]] · Prev: [[Workplace Respect and Professional Awareness]]
+Back to [[SYSA1011]] · Prev: [[Remote Work, Accountability and Documentation]] · Next: [[Interview Skills and Behavioural Questions]]
 
 > [!IMPORTANT]
 > Career strategy is **evidence-building**.
